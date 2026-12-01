@@ -130,7 +130,11 @@
   .ne-meta span{display:inline-flex;align-items:center;gap:8px;}
   .ne-meta svg{width:18px;height:18px;stroke:var(--nara);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .ne-blurb{color:#eaf3fb;margin-bottom:24px;max-width:54ch;}
-  .ne-cta .btn{background:#fff;color:var(--ieee-blue);display:inline-flex;align-items:center;gap:10px;}
+  .ne-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center;}
+  .ne-cta .btn{display:inline-flex;align-items:center;gap:10px;}
+  .ne-cta .btn:not(.ghost){background:#fff;color:var(--ieee-blue);}
+  .ne-cta .ne-share{cursor:pointer;}
+  .ne-cta .ne-share svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;}
   .ne-cta .btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
   .ne-sub{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:.9rem;}
   .ne-sub a{color:#cfe0f2;display:inline-flex;align-items:center;gap:6px;}

@@ -94,11 +94,22 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     var gcal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(upcomingEvent.title)+'&dates='+gs+'/'+ge+'&details='+encodeURIComponent(upcomingEvent.blurb||'')+'&location='+encodeURIComponent(upcomingEvent.location||'');
     var icsText=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//IEEE SB NAIST//EN','BEGIN:VEVENT','UID:'+gs+'@ieee-sb-naist.github.io','DTSTAMP:'+toCal(new Date().toISOString()),'DTSTART:'+gs,'DTEND:'+ge,'SUMMARY:'+upcomingEvent.title,'DESCRIPTION:'+(upcomingEvent.blurb||'').replace(/\n/g,' '),'LOCATION:'+(upcomingEvent.location||''),'END:VEVENT','END:VCALENDAR'].join('\r\n');
     var icsHref='data:text/calendar;charset=utf-8,'+encodeURIComponent(icsText);
-    cta.innerHTML='<a class="btn" target="_blank" rel="noopener" href="'+gcal+'"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Add to Google Calendar</a>'+
+    cta.innerHTML='<div class="ne-actions">'+
+        '<a class="btn" target="_blank" rel="noopener" href="'+gcal+'"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M12 14v4M10 16h4"/></svg>Add to Google Calendar</a>'+
+        '<button type="button" class="btn ghost ne-share"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg>Share</button>'+
+      '</div>'+
       '<div class="ne-sub">'+
         '<a href="'+icsHref+'" download="ieee-sb-naist-event.ics">Add to Apple / Outlook (.ics)</a>'+
-        (upcomingEvent.rsvpUrl?'<a target="_blank" rel="noopener" href="'+upcomingEvent.rsvpUrl+'">Details & RSVP</a>':'')+
+        (upcomingEvent.rsvpUrl?'<a target="_blank" rel="noopener" href="'+upcomingEvent.rsvpUrl+'">Register</a>':'')+
       '</div>';
+    var shareUrl=location.origin+location.pathname+'#events';
+    var shareData={title:upcomingEvent.title,text:upcomingEvent.title+' \u00b7 '+when,url:shareUrl};
+    var sbtn=host.querySelector('.ne-share');
+    sbtn.addEventListener('click',function(){
+      if(navigator.share){navigator.share(shareData).catch(function(){});}
+      else if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareUrl).then(function(){var o=sbtn.innerHTML;sbtn.textContent='Link copied';setTimeout(function(){sbtn.innerHTML=o;},1800);});}
+      else{window.prompt('Copy this link:',shareUrl);}
+    });
     var dEl=document.getElementById('cd-d'),hEl=document.getElementById('cd-h'),mEl=document.getElementById('cd-m'),sEl=document.getElementById('cd-s'),iv;
     function tick(){
       var t=dt.getTime()-Date.now();
