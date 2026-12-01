@@ -48,12 +48,13 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* NEXT EVENT — set to null when nothing is scheduled, or update the fields */
   var upcomingEvent = {
-    title:"Semester Kick-off & Officer Meet",
-    datetime:"2026-10-20T18:00:00+09:00",   // start (with timezone)
-    end:"2026-10-20T20:00:00+09:00",         // end (optional; defaults to +2h)
-    location:"NAIST, Information Science Building",
-    blurb:"Our first gathering of the term — meet the committee, hear what's planned, and find out how to get involved.",
-    rsvpUrl:""                                // optional: a Google Form / Facebook event / mailto link
+    title:"International Webinar — AI: Shaping the Future of Research",
+    datetime:"2026-12-12T18:00:00+09:00",   // start (Japan time, GMT+9)
+    end:"2026-12-12T19:10:00+09:00",         // end
+    location:"Online webinar",
+    blurb:"A joint international webinar with the IEEE Kadir Has University Student Branch. Talks by Prof. Dr. Ahmet Celal Cem Say (Kadir Has University, Türkiye) on AI-generated proofs in mathematics and theoretical computer science, and Asst. Prof. Dr. Nahid Ferdous Aurna (United International University, Bangladesh) on AI in research work and its implications for researchers' copyright.",
+    poster:"img/events/webinar-ai-research-2026.jpg",   // optional poster image
+    rsvpUrl:""                                // optional: registration link (Zoom / form)
   };
   (function(){
     var host=document.getElementById('next-event'); if(!host) return;
@@ -64,7 +65,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if(isNaN(dt.getTime())||dt.getTime()<=Date.now()){empty();return;}
     var when=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' \u00b7 '+dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
     host.innerHTML=
-      '<div class="next-event">'+
+      '<div class="next-event'+(upcomingEvent.poster?' has-poster':'')+'">'+(upcomingEvent.poster?'<a class="ne-poster" href="'+upcomingEvent.poster+'" target="_blank" rel="noopener" aria-label="Open full event poster"><img src="'+upcomingEvent.poster+'" alt="Event poster"></a>':'')+
         '<div class="ne-left">'+
           '<div class="ne-label">Next event</div>'+
           '<div class="ne-title"></div>'+
