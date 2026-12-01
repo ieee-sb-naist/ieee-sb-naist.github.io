@@ -63,11 +63,11 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     if(!upcomingEvent){empty();return;}
     var dt=new Date(upcomingEvent.datetime);
     if(isNaN(dt.getTime())||dt.getTime()<=Date.now()){empty();return;}
-    var when=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' \u00b7 '+dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+    var when=dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',year:'numeric'})+' \u00b7 '+dt.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'})+' (your local time)';
     host.innerHTML=
       '<div class="next-event'+(upcomingEvent.poster?' has-poster':'')+'">'+(upcomingEvent.poster?'<a class="ne-poster" href="'+upcomingEvent.poster+'" target="_blank" rel="noopener" aria-label="Open full event poster"><img src="'+upcomingEvent.poster+'" alt="Event poster"></a>':'')+
         '<div class="ne-left">'+
-          '<div class="ne-label">Next event</div>'+
+          '<div class="ne-label">Upcoming</div>'+
           '<div class="ne-title"></div>'+
           '<div class="ne-meta">'+
             '<span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span class="ne-when"></span></span>'+
