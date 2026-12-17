@@ -54,7 +54,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
     end:"2026-12-20T17:00:00+09:00",         // end
     location:"Zoom",
     blurb:"The Women in Engineering Symposium, with talks from female researchers and engineers across the Kansai Section.",
-    poster:"img/events/Poster_A2_261125.pdf",   // optional poster image
+    poster:"img/events/WIE2026.png",   // optional poster image
     rsvpUrl:""                                // optional: registration link (Zoom / form)
   };
   (function(){
