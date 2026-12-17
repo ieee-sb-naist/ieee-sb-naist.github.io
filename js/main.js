@@ -29,6 +29,7 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   /* EVENTS + MODAL */
   var EV=RAW+"/img/events/";
   var events=[
+    {date:"2026",title:"International Webinar — AI: Shaping the Future of Research",img:EV+"webinar-ai-research-2026.jpg",imgs:[EV+"webinar-ai-research-2026.jpg"],text:"A joint international webinar with the IEEE Kadir Has University Student Branch. Talks by Prof. Dr. Ahmet Celal Cem Say (Kadir Has University, Türkiye) on AI-generated proofs in mathematics and theoretical computer science, and Asst. Prof. Dr. Nahid Ferdous Aurna (United International University, Bangladesh) on AI in research work and its implications for researchers' copyright."},
     {date:"2024",title:"English Presentation Competition 2024",img:EV+"english-presentation-2024-1.jpg",imgs:[EV+"english-presentation-2024-1.jpg",EV+"english-presentation-2024-2.jpg"],text:"Our member took part in the English Presentation Competition 2024, held at Ritsumeikan University."},
     {date:"Aug\u2013Sep 2024",title:"IEEE Region 10 SYWL Congress 2024",img:EV+"sywl-congress-2024-1.jpg",imgs:[EV+"sywl-congress-2024-1.jpg",EV+"sywl-congress-2024-2.jpg"],text:"Our member took part in the IEEE Region 10 Students, Young Professionals, Women in Engineering, and Life Members (SYWL) Congress 2024, held at the National Olympics Memorial Youth Center in Tokyo, Japan, from August 29 to September 1, 2024."},
     {date:"2024",title:"Women in Engineering Symposium 2024",img:EV+"wie-symposium-2024.jpg",imgs:[EV+"wie-symposium-2024.jpg"],text:"Members joined the Women in Engineering Symposium, with talks from female researchers and engineers across the Kansai Section."},
@@ -48,12 +49,12 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
   /* NEXT EVENT — set to null when nothing is scheduled, or update the fields */
   var upcomingEvent = {
-    title:"International Webinar — AI: Shaping the Future of Research",
-    datetime:"2026-12-12T18:00:00+09:00",   // start (Japan time, GMT+9)
-    end:"2026-12-12T19:10:00+09:00",         // end
-    location:"Online webinar",
-    blurb:"A joint international webinar with the IEEE Kadir Has University Student Branch. Talks by Prof. Dr. Ahmet Celal Cem Say (Kadir Has University, Türkiye) on AI-generated proofs in mathematics and theoretical computer science, and Asst. Prof. Dr. Nahid Ferdous Aurna (United International University, Bangladesh) on AI in research work and its implications for researchers' copyright.",
-    poster:"img/events/webinar-ai-research-2026.jpg",   // optional poster image
+    title:"IEEE Kansai WIE 2026",
+    datetime:"2026-12-20T12:50:00+09:00",   // start (Japan time, GMT+9)
+    end:"2026-12-20T17:00:00+09:00",         // end
+    location:"Zoom",
+    blurb:"The Women in Engineering Symposium, with talks from female researchers and engineers across the Kansai Section.",
+    poster:"img/events/Poster_A2_261125.pdf",   // optional poster image
     rsvpUrl:""                                // optional: registration link (Zoom / form)
   };
   (function(){
